@@ -7,13 +7,13 @@
   <link rel="icon" href="{{ url_for('static', path='/favicon.svg') }}" type="image/svg+xml">
   {% if current_session %}<meta name="csrf-token" content="{{ current_session.csrf_token }}">{% endif %}
   <title>{% block title %}Behavioural Recommendation{% endblock %}</title>
-  <link rel="stylesheet" href="{{ url_for('static', path='/css/app.css') }}?v=19">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/app.css') }}?v=35">
 </head>
 <body data-user-id="{{ current_user.id if current_user else '' }}">
   <header class="site-header">
     <a class="brand" href="/" aria-label="Behavioural Recommendation home">
       <span class="brand-symbol">B</span>
-      <span class="brand-copy"><strong>Behavioural Recommendation</strong><small>Powered by AI</small></span>
+      <span class="brand-copy"><strong>Behavioural Recommendation</strong><small><span class="live-pulse"></span>Live Engine</small></span>
     </a>
     <nav class="main-nav" aria-label="Primary navigation">
       <a href="/">{{ 'User view' if current_user and current_user.role == 'admin' else 'Explore courses' }}</a>
