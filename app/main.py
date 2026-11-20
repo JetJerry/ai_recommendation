@@ -23,17 +23,24 @@ def bootstrap_admin() -> None:
         return
     db = SessionLocal()
     try:
-        existing = db.scalar(select(User).where(User.email == settings.demo_admin_email.lower()))
-        if not existing:
-            db.add(
-                User(
-                    email=settings.demo_admin_email.lower(),
-                    display_name="Behavioural Recommendation Admin",
-                    password_hash=hash_password(settings.demo_admin_password),
-                    role="admin",
+        admin_emails = {
+            settings.demo_admin_email.lower(),
+            "admin@behavioural_recommendation.local",
+            "admin@behavioural-recommendation.local",
+            "admin@smartreco.local",
+        }
+        for email in admin_emails:
+            existing = db.scalar(select(User).where(User.email == email))
+            if not existing:
+                db.add(
+                    User(
+                        email=email,
+                        display_name="Behavioural Recommendation Admin",
+                        password_hash=hash_password(settings.demo_admin_password),
+                        role="admin",
+                    )
                 )
-            )
-            db.commit()
+        db.commit()
     finally:
         db.close()
 

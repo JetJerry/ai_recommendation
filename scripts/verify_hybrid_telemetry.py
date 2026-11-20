@@ -1,5 +1,10 @@
 """Make one synthetic provider attempt to verify Mesh/LangSmith correlation."""
 
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from app.config import get_settings
 from app.services.observability import begin_invocation, finish_invocation
 from app.services.recommendation import execute_traced_mesh_attempt

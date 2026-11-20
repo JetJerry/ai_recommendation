@@ -6,9 +6,9 @@ services:
     env_file:
       - .env
     volumes:
-      - smartreco-data:/app/.smartreco
+      - behavioural_recommendation-data:/app/.behavioural_recommendation
     restart: unless-stopped
 
 volumes:
-  smartreco-data:
+  behavioural_recommendation-data:
 

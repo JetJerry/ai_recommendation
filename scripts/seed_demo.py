@@ -146,10 +146,18 @@ def main() -> None:
     db = SessionLocal()
     try:
         admin_pw = args.admin_password or "AdminSecret123!"
-        for admin_email in ["admin@behavioural_recommendation.local", "admin@smartreco.local"]:
+        for admin_email in [
+            "admin@behavioural_recommendation.local",
+            "admin@behavioural-recommendation.local",
+            "admin@smartreco.local",
+        ]:
             if not db.scalar(select(User).where(User.email == admin_email)):
                 db.add(User(email=admin_email, display_name="Behavioural Recommendation Admin", password_hash=hash_password(admin_pw), role="admin"))
-        for learner_email in ["learner@behavioural_recommendation.local", "learner@smartreco.local"]:
+        for learner_email in [
+            "learner@behavioural_recommendation.local",
+            "learner@behavioural-recommendation.local",
+            "learner@smartreco.local",
+        ]:
             if not db.scalar(select(User).where(User.email == learner_email)):
                 db.add(User(email=learner_email, display_name="Avery Learner", password_hash=hash_password(args.user_password), role="user"))
         for index, payload in enumerate(PRODUCTS):

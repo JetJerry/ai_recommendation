@@ -685,6 +685,8 @@ def execute_traced_mesh_attempt(
     recommendation_run_id: str | None,
     attempt_number: int,
     workload: str,
+    langsmith_extra: dict | None = None,
+    **kwargs,
 ) -> MeshResult:
     """Execute exactly one Mesh request and bind it to exactly one LangSmith LLM span."""
     trace = get_current_run_tree()

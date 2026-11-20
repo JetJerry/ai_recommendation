@@ -471,6 +471,16 @@ def register(
 ):
     cookie_token = _get_auth_csrf_cookie(request)
     if not cookie_token or not secrets.compare_digest(cookie_token, form_csrf):
+        wants_html = "text/html" in request.headers.get("accept", "")
+        if wants_html:
+            token = secrets.token_urlsafe(32)
+            response = templates.TemplateResponse(
+                request, "register.html",
+                context(request, db, error="Your registration session expired or was invalid. Please try again.", form_csrf=token, email_domain=get_settings().registration_email_domain),
+                status_code=403,
+            )
+            _set_auth_csrf_cookies(response, token, max_age=900)
+            return response
         raise HTTPException(403, "Invalid registration form token")
     try:
         local_part = email_local.strip().lower()
@@ -524,6 +534,16 @@ def login(
 ):
     cookie_token = _get_auth_csrf_cookie(request)
     if not cookie_token or not secrets.compare_digest(cookie_token, form_csrf):
+        wants_html = "text/html" in request.headers.get("accept", "")
+        if wants_html:
+            token = secrets.token_urlsafe(32)
+            response = templates.TemplateResponse(
+                request, "login.html",
+                context(request, db, error="Your sign-in session expired or was invalid. Please try again.", form_csrf=token, next_path=next_path),
+                status_code=403,
+            )
+            _set_auth_csrf_cookies(response, token, max_age=900)
+            return response
         raise HTTPException(403, "Invalid sign-in form token")
     settings = get_settings()
     normalized_email = email.strip().lower()
@@ -960,6 +980,7 @@ def request_contextual_recommendation(
 
 
 @router.get("/admin", response_class=HTMLResponse)
+@router.get("/admin/dashboard", response_class=HTMLResponse)
 def admin_dashboard(request: Request, db: Session = Depends(get_db)):
     require_admin(request, db)
     recommendation_impressions = db.scalar(select(func.count(ActivityEvent.id)).where(ActivityEvent.event_type == "recommendation_impression")) or 0
