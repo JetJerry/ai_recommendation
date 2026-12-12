@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Behavioural Recommendation — personalized course recommendations that adapt to your interests">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Behavioural Recommendation — Courses recommended for you</title>
+  <link rel="stylesheet" href="/css/app.css?v=70">
+</head>
+<body data-page="home">
+  <div data-app-header></div>
+  <main>
+    <section class="hero-atlas shell">
+      <div class="hero-copy">
+        <span class="kicker"><i></i>Personalized learning, built around you</span>
+        <h1>Find the right course for your <em>next move.</em></h1>
+        <p class="hero-lead">Explore high-quality courses and receive recommendations that adapt to your interests, goals, and learning journey.</p>
+        <form class="discovery-search" action="/index.html" method="get" data-search-form>
+          <span class="search-mark">⌕</span>
+          <input name="q" value="" placeholder="Search courses, topics, or skills" aria-label="Search catalog" data-search-input>
+          <button type="submit">Search</button>
+        </form>
+        <div class="hero-facts"><span><strong data-course-count>…</strong> curated courses</span><span><strong>Personal</strong> recommendations</span><span><strong>Private</strong> by design</span></div>
+      </div>
+      <aside class="interest-compass" aria-label="Personalized recommendation overview">
+        <div class="compass-orbit orbit-one"></div><div class="compass-orbit orbit-two"></div>
+        <div class="compass-core"><span>Recommendations<br>tuned to you</span></div>
+        <div class="compass-topic topic-primary"><small>Popular interest</small><strong>AI Engineering</strong></div>
+        <div class="compass-topic topic-stage"><small>Learning goal</small><strong>Career Growth</strong></div>
+        <div class="confidence-dial"><strong>Live</strong><span>updates</span></div>
+        <span class="orbit-dot dot-a"></span><span class="orbit-dot dot-b"></span><span class="orbit-dot dot-c"></span>
+      </aside>
+    </section>
+
+    <section class="digest-email-nudge shell" data-digest-nudge hidden>
+      <div><span>Daily course shortlist</span><strong>Receive great course recommendations in your inbox.</strong><small>Add a daily digest email, then opt in under Preferences.</small></div>
+      <a class="button button-small" href="/profile.html">Add digest email</a>
+    </section>
+
+    <section class="method-strip" data-guest-strip hidden><div class="shell method-grid"><span>01 <strong>Explore courses</strong></span><span>02 <strong>Discover what fits</strong></span><span>03 <strong>Learn with confidence</strong></span><span>04 <strong>Keep progressing</strong></span></div></section>
+
+    <section class="route-section shell" data-recommendation-section hidden>
+      <div class="route-story">
+        <span class="section-index">Recommended for you</span>
+        <h2 data-recommendation-headline></h2>
+        <p data-recommendation-narrative></p>
+        <div class="route-model"><span>Personalized as your interests evolve</span><strong>Powered by Mesh API</strong></div>
+      </div>
+      <div class="route-cards" data-route-cards></div>
+    </section>
+
+    <section class="catalog-section shell">
+      <div class="catalog-heading">
+        <div><span class="section-index">Explore <span data-course-count-copy>…</span> courses</span><h2>Courses for every <em>ambition.</em></h2></div>
+        <p>Develop practical skills with focused courses selected for modern technology careers.</p>
+      </div>
+      <div class="category-rail" aria-label="Course categories" data-category-rail></div>
+      <div class="course-atlas" data-course-grid><div class="empty">Loading courses…</div></div>
+    </section>
+  </main>
+  <div data-app-footer></div>
+  <script src="/js/config.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/index.js"></script>
+  <script src="/js/tracker.js"></script>
+</body>
+</html>

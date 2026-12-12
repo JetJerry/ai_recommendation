@@ -17,3 +17,5 @@ dist/
 build/
 *.log
 docs/ 
+
+.wrangler/

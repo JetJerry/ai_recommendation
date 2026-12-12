@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Personalization settings — Behavioural Recommendation">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Personalization settings — Behavioural Recommendation</title>
+  <link rel="stylesheet" href="/css/app.css?v=70">
+</head>
+<body data-page="account">
+  <div data-app-header></div>
+  <main>
+    <section class="settings-layout shell">
+      <div class="settings-intro"><span class="section-index">Account settings</span><h1>Personalization <em>& privacy.</em></h1><p>Personalization starts enabled and can be turned off here. Digest email is separate and is sent only when you opt in.</p><div class="privacy-stamp">Your choices<br><strong>stay yours.</strong></div></div>
+      <form class="settings-card" id="preferences-form">
+        <p class="success" data-preferences-success hidden>Preferences saved. Your choices are active now.</p>
+        <div class="error" data-preferences-error hidden></div>
+        <label class="preference-row"><span><strong>Personalized recommendations</strong><small>Enabled by default. When turned off, Behavioural Recommendation stops accepting behavior, building signals, calling AI, and creating or delivering personalized recommendations.</small></span><input type="checkbox" name="personalization_enabled"><i></i></label>
+        <label class="preference-row"><span><strong>Recommendation digest</strong><small>Off by default. Enable this to explicitly opt in to one daily email when an active recommendation exists.</small></span><input type="checkbox" name="digest_enabled"><i></i></label>
+        <div class="privacy-note"><strong>Your privacy matters</strong><p>Passwords, form contents and sensitive personal information are never used for recommendations.</p></div>
+        <button class="button" type="submit">Save preferences</button>
+      </form>
+      <form class="settings-card privacy-reset" id="delete-history-form">
+        <h2>Reset personalization history</h2>
+        <p>This permanently removes your activity, signals, recommendation history, workflow telemetry, and queued deliveries. Your account and current sign-in remain active.</p>
+        <div class="error" data-delete-error hidden></div>
+        <p class="success" data-delete-success hidden>Personalization history deleted.</p>
+        <label>Type DELETE to confirm<input name="confirmation" autocomplete="off" required pattern="DELETE"></label>
+        <button class="button button-quiet" type="submit">Delete personalization history</button>
+      </form>
+    </section>
+  </main>
+  <div data-app-footer></div>
+  <script src="/js/config.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/account.js"></script>
+</body>
+</html>

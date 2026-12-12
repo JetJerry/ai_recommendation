@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Agent runs — Behavioural Recommendation">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Agent runs — Behavioural Recommendation</title>
+  <link rel="stylesheet" href="/css/app.css?v=70">
+</head>
+<body data-page="admin-runs">
+  <div data-app-header></div>
+  <main>
+    <section class="shell admin-page">
+      <div class="section-heading"><div><span class="eyebrow">LangGraph</span><h1>Recommendation lifecycle</h1><p>Every workflow run is tied to a named learner and retains its operational outcome. Nodes update live while RAG, MCP and the Mesh AI model run.</p></div><div class="observability-live-state"><span class="live-badge"><i></i> Live</span><small data-runs-refreshed>Connecting…</small></div></div>
+      <div class="run-status-note"><strong>What the LLM node does</strong><p>After RAG ranks relevant catalog courses and MCP verifies them, the Mesh AI model writes the personalized headline, narrative and one grounded reason per selected course. It cannot replace the selected course IDs.</p></div>
+      <div class="table-wrap" data-agent-runs><table><thead><tr><th>Started</th><th>Learner</th><th>Scope / source course</th><th>Trigger</th><th>Status</th><th>Live node</th><th>Model</th><th>Tokens</th><th>Error detail</th></tr></thead><tbody data-agent-runs-body><tr><td colspan="9">Loading recommendation runs…</td></tr></tbody></table></div>
+    </section>
+  </main>
+  <div data-app-footer></div>
+  <script src="/js/config.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/admin-runs.js"></script>
+</body>
+</html>

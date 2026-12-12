@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sign in to Behavioural Recommendation">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Sign in — Behavioural Recommendation</title>
+  <link rel="stylesheet" href="/css/app.css?v=70">
+</head>
+<body data-page="login">
+  <div data-app-header></div>
+  <main>
+    <section class="auth-layout">
+      <div class="auth-intro"><span class="kicker"><i></i>Welcome back</span><h1>Continue your <em>learning journey.</em></h1><p>Return to your personalized course recommendations and continue building the skills that matter to you.</p><div class="auth-art"><span>Personal recommendations</span><span>Curated courses</span><span>Flexible learning</span><strong>Powered by Mesh API</strong></div></div>
+      <form class="auth-card" id="login-form" novalidate>
+        <span class="section-index">Account access</span><h2>Sign in to Behavioural Recommendation</h2>
+        <div class="error" data-form-error hidden></div>
+        <label>Email address<input type="text" inputmode="email" autocomplete="email" name="email" placeholder="you@example.com" required autofocus></label>
+        <label>Password<input type="password" name="password" placeholder="Your password" required autocomplete="current-password"></label>
+        <button class="button button-block" type="submit">Sign in</button><p>New to Behavioural Recommendation? <a href="/register.html">Create your account</a></p>
+      </form>
+    </section>
+  </main>
+  <div data-app-footer></div>
+  <script src="/js/config.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

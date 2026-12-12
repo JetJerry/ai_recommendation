@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create a Behavioural Recommendation account">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Create account — Behavioural Recommendation</title>
+  <link rel="stylesheet" href="/css/app.css?v=70">
+</head>
+<body data-page="register">
+  <div data-app-header></div>
+  <main>
+    <section class="auth-layout">
+      <div class="auth-intro register-intro"><span class="kicker"><i></i>Learning that adapts to you</span><h1>Discover courses that <em>fit your goals.</em></h1><p>Personalization starts enabled when you create an account. You can turn it off or delete your personalization history at any time; digest email remains off until you opt in.</p><div class="auth-art"><span>Personalized discovery</span><span>Privacy controls</span><span>Progressive recommendations</span><strong>Powered by Mesh API</strong></div></div>
+      <form class="auth-card" id="register-form">
+        <span class="section-index">Create your account</span><h2>Join Behavioural Recommendation</h2>
+        <div class="error" data-form-error hidden></div>
+        <label>Your name<input name="display_name" placeholder="Full name" required minlength="2" autocomplete="name"></label>
+        <label>Email address<span class="fixed-email"><input name="email_local" placeholder="your.name" required maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9._-]*"><strong data-email-domain>@…</strong></span><small>Choose your account name. The organization domain is fixed.</small></label>
+        <label>Password<input type="password" name="password" placeholder="10 characters or more" required minlength="10" autocomplete="new-password"><small>Use at least 10 characters.</small></label>
+        <button class="button button-block" type="submit">Create account</button><p>Already registered? <a href="/login.html">Sign in</a></p>
+      </form>
+    </section>
+  </main>
+  <div data-app-footer></div>
+  <script src="/js/config.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

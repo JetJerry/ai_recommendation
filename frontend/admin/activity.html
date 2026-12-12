@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Behavior pipeline — Behavioural Recommendation">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Behavior pipeline — Behavioural Recommendation</title>
+  <link rel="stylesheet" href="/css/app.css?v=70">
+</head>
+<body data-page="admin-activity">
+  <div data-app-header></div>
+  <main>
+    <section class="shell admin-page">
+      <div class="section-heading"><div><span class="eyebrow">Evidence pipeline</span><h1>How behavior becomes a recommendation</h1><p>Each column is a stage. Read from left to right to see what the system inferred and why.</p></div><span class="streaming"><span class="live-dot"></span> live · newest at bottom</span></div>
+      <div class="pipeline-explainer"><article><b>1</b><div><strong>Observe</strong><p>The browser batches meaningful actions without blocking the learner.</p></div></article><article><b>2</b><div><strong>Interpret</strong><p>Rules turn events into weighted evidence. Active course time counts after 15 seconds.</p></div></article><article><b>3</b><div><strong>Personalize</strong><p>All evidence updates one private user profile; the agent runs only after a meaningful threshold.</p></div></article></div>
+      <div class="signal-legend"><strong>Signal language</strong><span>Course viewed = interest</span><span>Search = explicit intent</span><span>Course dwell time = sustained attention</span><span>Saved = high intent</span><span>Dismissed = negative preference</span></div>
+      <div class="three-columns">
+        <section><div class="panel-heading"><div><h2>1. Accepted activity</h2><p>Updates automatically. Read downward to the newest activity.</p></div></div><div id="activity-stream" class="stream-list"><p class="muted">No activity has been accepted.</p></div></section>
+        <section><div class="panel-heading"><div><h2>2. Derived evidence</h2><p>Why the activity matters.</p></div></div><div class="stream-list" data-signals-list><p class="muted">No derived signals yet.</p></div></section>
+        <section><div class="panel-heading"><div><h2>3. Current understanding</h2><p>The private profile used for retrieval.</p></div></div><div class="stream-list" data-profiles-list><p class="muted">No profiles yet.</p></div></section>
+      </div>
+    </section>
+  </main>
+  <div data-app-footer></div>
+  <script src="/js/config.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/admin-activity-page.js"></script>
+</body>
+</html>
