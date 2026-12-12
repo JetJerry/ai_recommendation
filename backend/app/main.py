@@ -1,5 +1,6 @@
 import os
 from contextlib import asynccontextmanager
+from pathlib import Path
 from urllib.parse import quote
 
 from fastapi import FastAPI, HTTPException
@@ -7,8 +8,10 @@ from fastapi import Request
 from fastapi.responses import JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import select
 
+from app.api import router as api_router
 from app.config import get_settings
 from app.db import SessionLocal, init_db
 from app.models import User
@@ -65,6 +68,13 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(title="Behavioural Recommendation", version="0.1.0", lifespan=lifespan)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=get_settings().allowed_host_list)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=get_settings().frontend_origin_list,
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Accept", "Content-Type", "X-CSRF-Token", "X-Behavioural-Recommendation-Context", "X-SmartReco-Context"],
+)
 
 
 @app.exception_handler(HTTPException)
@@ -95,5 +105,6 @@ async def security_headers(request: Request, call_next):
         response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
     return response
 
-app.mount("/static", StaticFiles(directory="app/static"), name="static")
+app.mount("/static", StaticFiles(directory=Path(__file__).resolve().parent / "static"), name="static")
+app.include_router(api_router)
 app.include_router(router)

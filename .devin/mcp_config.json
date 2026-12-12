@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "modal": {
+      "command": "uvx",
+      "args": ["mcp-modal==1.0.1"],
+      "env": {
+        "UV_NO_SYNC": "1",
+        "PYTHONIOENCODING": "utf-8",
+        "PYTHONUTF8": "1"
+      }
+    }
+  }
+}

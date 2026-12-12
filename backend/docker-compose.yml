@@ -1,10 +1,12 @@
 services:
   smartreco:
-    build: .
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
     ports:
       - "8000:8000"
     env_file:
-      - .env
+      - ../.env
     volumes:
       - behavioural_recommendation-data:/app/.behavioural_recommendation
     restart: unless-stopped

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Model lab — Behavioural Recommendation">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Model lab — Behavioural Recommendation</title>
+  <link rel="stylesheet" href="/css/app.css?v=70">
+</head>
+<body data-page="admin-model-lab">
+  <div data-app-header></div>
+  <main>
+    <section class="shell admin-page">
+      <div class="section-heading"><div><span class="eyebrow">Controlled Mesh evaluation</span><h1>Compare models on identical evidence</h1><p>Choose a learner and one or more models. The free model is selected by default; paid tiers run only when you explicitly select them.</p></div><span class="status warn" data-mesh-status>Loading Mesh state</span></div>
+      <form id="model-compare-form" class="form-card model-lab-form">
+        <label>Behavioral profile<select name="user_id" required data-model-users><option>Loading learners…</option></select></label>
+        <fieldset><legend>Models to call</legend><div data-model-options><p class="muted">Loading configured models…</p></div></fieldset>
+        <button class="button" type="submit">Run selected models</button>
+        <p class="form-note">Some reasoning models can take up to two minutes. A failed paid model will not hide successful results from other models.</p>
+      </form>
+      <div id="model-results" class="model-results" aria-live="polite"><p class="muted">Results will use the learner's current profile and the same top three grounded catalog candidates.</p></div>
+    </section>
+  </main>
+  <div data-app-footer></div>
+  <script src="/js/config.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/admin-model-lab.js"></script>
+</body>
+</html>

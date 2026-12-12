@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Your profile — Behavioural Recommendation">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Your profile — Behavioural Recommendation</title>
+  <link rel="stylesheet" href="/css/app.css?v=70">
+</head>
+<body data-page="profile">
+  <div data-app-header></div>
+  <main>
+    <section class="profile-layout shell">
+      <aside class="profile-summary-card">
+        <span class="section-index">Your account</span>
+        <div class="profile-avatar-large" data-profile-initial>?</div>
+        <h1 data-profile-name>Loading…</h1>
+        <p>Your identity details and account status in one place.</p>
+        <div class="profile-status-row"><span>Account</span><strong data-profile-active>—</strong></div>
+        <div class="profile-status-row"><span>Role</span><strong data-profile-role>—</strong></div>
+        <div class="profile-status-row"><span>Member since</span><strong data-profile-created>—</strong></div>
+      </aside>
+
+      <div class="profile-content">
+        <div class="profile-heading"><span class="eyebrow">Profile details</span><h2>Account information</h2><p>Email is the only editable identity field. Your current password is required to protect the change.</p></div>
+        <form class="profile-form-card" id="profile-form">
+          <p class="success" data-profile-success hidden>Profile email settings saved. Your sign-in and digest delivery choices are active.</p>
+          <div class="error" data-profile-error hidden></div>
+          <div class="profile-field-grid">
+            <label class="profile-readonly"><span>Full name</span><strong data-profile-name-readonly>—</strong><small>Managed identity · cannot be edited</small></label>
+            <label class="profile-readonly"><span>Phone number</span><strong>Not collected by Behavioural Recommendation</strong><small>Not stored · cannot be edited</small></label>
+          </div>
+          <label class="profile-email-field"><span>Email address</span><span class="fixed-email"><input name="email_local" required maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9._-]*" autocomplete="email"><strong data-profile-email-domain>@…</strong></span><small>The existing domain is fixed; only the account name can change.</small></label>
+          <label class="profile-password-field"><span>Daily digest email address</span><input type="email" name="digest_email" maxlength="320" placeholder="you@personal-email.com" autocomplete="email"><small>Recommendation digests go only to this address. Clear it to pause digest delivery until another address is added.</small></label>
+          <label class="profile-password-field"><span>Current password</span><input type="password" name="current_password" required autocomplete="current-password"><small>Required before changing either email address.</small></label>
+          <button class="button" type="submit">Save email address</button>
+        </form>
+
+        <section class="profile-account-facts">
+          <article><span>Account ID</span><strong data-profile-id>—</strong><small>Private account reference</small></article>
+          <article><span>Personalization</span><strong data-profile-personalization>—</strong><small>Controlled in Preferences</small></article>
+          <article><span>Email digest</span><strong data-profile-digest>—</strong><small data-profile-digest-note>—</small></article>
+          <article><span>Admin schedule</span><strong data-profile-digest-time>—</strong><small>Operational delivery time</small></article>
+        </section>
+      </div>
+    </section>
+  </main>
+  <div data-app-footer></div>
+  <script src="/js/config.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>

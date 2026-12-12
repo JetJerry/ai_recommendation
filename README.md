@@ -2,10 +2,17 @@
 
 This is an end-to-end behavioral AI recommendation platform. It captures meaningful storefront activity without blocking the browser, derives inspectable behavioral signals, maintains a decayed user-interest profile, retrieves verified catalog products with RAG, and uses LangGraph to generate and persist grounded recommendations
 
+## Repository layout
+
+```text
+backend/   FastAPI JSON API, SQL models, migrations, recommendation workers/scripts, Modal deployment, and backend tests
+frontend/  Static HTML/CSS/JavaScript Cloudflare Pages application; no frontend build step
+```
+
 ## Implemented architecture
 
 - Fixed-domain email/password registration (`REGISTRATION_EMAIL_DOMAIN`) with Argon2 hashing, opaque server-side sessions, CSRF protection, and user/admin RBAC. Registration creates the learner's initial personalization profile in the same transaction.
-- Jinja2 storefront and an operational admin console.
+- Static HTML/CSS/JavaScript frontend under `frontend/` and an API-first FastAPI backend under `backend/`. Legacy server-rendered routes remain temporarily for backward compatibility and regression coverage, but the split frontend uses only JSON APIs.
 - Batched, retryable event tracking with active dwell measurement and impression deduplication.
 - Separate raw events, derived signals, user profiles, trigger gating, and evidence views.
 - SQL catalog as source of truth plus transactional outbox and idempotent Qdrant synchronization.
@@ -50,7 +57,7 @@ The SQL database owns business truth. Qdrant is a rebuildable retrieval index. T
 
 ## Core coverage
 
-The core includes authenticated user/admin roles, admin catalog CRUD, transactional SQL/vector dual-write, non-blocking behavioral tracking, RAG candidate retrieval, behavioral/hybrid reranking, persuasive Mesh generation, strict catalog grounding, stored recommendations, feedback, and meaningful trigger/caching controls. The existing browser, FastAPI, SQLAlchemy, Qdrant, LangGraph, Mesh, Jinja, and APScheduler flow remains the production path.
+The core includes authenticated user/admin roles, admin catalog CRUD, transactional SQL/vector dual-write, non-blocking behavioral tracking, RAG candidate retrieval, behavioral/hybrid reranking, persuasive Mesh generation, strict catalog grounding, stored recommendations, feedback, and meaningful trigger/caching controls. The browser, FastAPI, SQLAlchemy, Qdrant, LangGraph, Mesh, JSON API, and APScheduler flow remains the production path.
 
 Standout evidence is additive: a bounded LangGraph retrieval-quality gate, LangSmith reconciliation, local-time digest delivery, personalization opt-out, explicit digest opt-in and retention controls, stale-run recovery, transactional vector outbox, semantic-index provenance, closed-loop feedback evaluation, three-system ranking benchmarks, concurrency tests, and measured AI-call efficiency.
 
@@ -99,30 +106,38 @@ The latest reproducible local evaluation is recorded in [docs/evaluation-results
 ```powershell
 Copy-Item .env.example .env
 # Set APP_SECRET, DEMO_ADMIN_PASSWORD and optionally MESH_API_KEY in .env.
-python -m pip install -r requirements.txt
+python -m pip install -r backend/requirements.txt
+
+# Terminal 1: API backend
+cd backend
 python -m alembic upgrade head
 python scripts/seed_demo.py --admin-password "choose-a-strong-password"
-python -m uvicorn app.main:app --reload
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+
+# Terminal 2: static frontend, from the repository root
+cd frontend
+python -m http.server 8080 --bind 127.0.0.1
 ```
 
-Open <http://127.0.0.1:8000>.
+Open the static frontend at <http://127.0.0.1:8080/index.html>. It calls the backend at `http://127.0.0.1:8000` through `frontend/js/config.js`.
 
 Set `REGISTRATION_EMAIL_DOMAIN=behaviour_recommendation.ai` (or the hospital/company domain for a deployment). The registration form accepts only the part before `@`; the server constructs and validates the complete address, so a browser cannot select a different domain.
 
 The seed script creates:
 
-- `admin@user.local` with the password passed to `--admin-password`.
-- `learner@user.local` with `DemoUser123!` unless changed using `--user-password`.
+- `admin@behavioural_recommendation.local` with the password passed to `--admin-password` or `DEMO_ADMIN_PASSWORD`.
+- `learner@behavioural_recommendation.local` with `DemoUser123!` unless changed using `--user-password`.
 
 Replay a deterministic behavioral journey:
 
 ```powershell
+cd backend
 python scripts/replay_journey.py
 ```
 
-Then inspect `/admin/activity`, `/admin/runs`, `/admin/observability`, and the learner storefront.
+Then inspect `/admin/activity.html`, `/admin/runs.html`, `/admin/observability.html`, and the learner storefront on the static frontend.
 
-Digest delivery defaults to a local sandbox: it records a realistic provider receipt without contacting an external service. Opt in from `/account`, then inspect or manually run the dispatcher from `/admin/deliveries`. Set `DELIVERY_MODE=smtp` and the SMTP variables only when using an approved provider sandbox.
+Digest delivery defaults to a local sandbox: it records a realistic provider receipt without contacting an external service. Opt in from `/account.html`, then inspect or manually run the dispatcher from `/admin/deliveries.html`. Set `DELIVERY_MODE=smtp` and the SMTP variables only when using an approved provider sandbox.
 
 ### SMTP digest setup
 
@@ -138,7 +153,7 @@ SMTP_FROM=
 APP_PUBLIC_URL=http://127.0.0.1:8000
 ```
 
-The SMTP client requires verified STARTTLS before authentication or sending; certificate or hostname verification failures follow the normal delivery retry/failure path and never fall back to plaintext. The resulting multipart digest includes the personalized recommendation narrative, a tailored explanation and direct link for every selected course, plus an accessible plain-text version. Learners must enable digest delivery and provide a digest address in `/account`; the dispatcher rechecks consent, address, catalog activity, expiry and product version immediately before provider contact.
+The SMTP client requires verified STARTTLS before authentication or sending; certificate or hostname verification failures follow the normal delivery retry/failure path and never fall back to plaintext. The resulting multipart digest includes the personalized recommendation narrative, a tailored explanation and direct link for every selected course, plus an accessible plain-text version. Learners must enable digest delivery and provide a digest address in `/account.html`; the dispatcher rechecks consent, address, catalog activity, expiry and product version immediately before provider contact.
 
 The full setup, delivery lifecycle and architecture diagram are included in [the technical handover handbook](docs/Behavioural_Recommendation_End_to_End_Technical_Handover_Handbook.pdf).
 
@@ -174,6 +189,7 @@ The application records local observability even when LangSmith is disconnected.
 ## MCP
 
 ```powershell
+cd backend
 python -m app.mcp_server
 ```
 
@@ -204,10 +220,62 @@ QDRANT_API_KEY=...
 
 Run one APScheduler leader per deployment. Catalog and delivery work use durable compare-and-set claims, leases, retries, and stale-worker recovery without additional infrastructure.
 
+## Modal demo deployment
+
+The current demo deployment is defined in `backend/modal_app.py` and is live at:
+
+```text
+https://rishil-cloud-mail--behavioural-recommendation-web.us-east.modal.run
+```
+
+Useful commands from the repository root:
+
+```powershell
+.\.venv\Scripts\modal.exe deploy .\backend\modal_app.py
+.\.venv\Scripts\modal.exe run .\backend\modal_app.py::migrate
+.\.venv\Scripts\modal.exe run .\backend\modal_app.py::seed_demo
+```
+
+The Modal secret is named `behavioural-recommendation`; values are managed through the Modal CLI/MCP integration in `.devin/mcp_config.json` and are not committed to the repository.
+
+This first deployment is intentionally a demo topology:
+
+- SQLite lives on the `behavioural-recommendation-data` Modal Volume.
+- Embedded Qdrant also lives on that volume.
+- FastEmbed model files are cached on the `behavioural-recommendation-fastembed` Modal Volume.
+- The web function is limited to one container so only one process writes to SQLite and only one APScheduler leader runs.
+
+That topology is suitable for demos and deployment validation, but it is not the final production architecture. Before real production traffic, provision managed PostgreSQL and remote Qdrant, set `DATABASE_URL`, `QDRANT_URL`, and `QDRANT_API_KEY` accordingly, then reassess the single-container restriction, backup/restore procedure, and scheduler placement.
+
+## Cloudflare frontend deployment
+
+`frontend/` is now a standalone static HTML/CSS/JavaScript application. It intentionally has no React/Vite build step; deploy the directory as-is. The primary production frontend is <https://analysis.wishingto.org/>, with <https://behavioural-recommendation.pages.dev/> retained as the managed Pages fallback domain.
+
+Frontend API configuration lives in `frontend/js/config.js`:
+
+- local `localhost`/`127.0.0.1` preview -> `http(s)://<same-host>:8000`
+- any other host -> same-origin `/api/*`, handled by the Cloudflare Pages Function in `frontend/functions/api/[[path]].js` and proxied to the deployed Modal API
+
+The deployed Pages Function proxies API calls server-side to Modal, preserving request bodies, cookies, and multiple `Set-Cookie` headers. This makes production API cookies first-party to the frontend domain and avoids depending on browser third-party-cookie behavior. Local development still calls Modal/local FastAPI directly, so the backend enables credentialed CORS for the origins listed in `FRONTEND_ORIGINS`. The Modal deployment currently includes local preview origins, `https://behavioural-recommendation.pages.dev`, and `https://analysis.wishingto.org`. Session cookies are configured with `COOKIE_SAMESITE=none` and `COOKIE_SECURE=true`; mutating API calls still require the session CSRF token.
+
+A simple Cloudflare Pages deployment is:
+
+```powershell
+cd frontend
+npx wrangler login
+npx wrangler pages deploy . --project-name behavioural-recommendation --branch main --commit-dirty=true
+```
+
+The custom domain `analysis.wishingto.org` must be attached to the Pages project and have a CNAME record pointing to `behavioural-recommendation.pages.dev`. If the Cloudflare project name or custom domain differs, update the proxy target or `FRONTEND_ORIGINS` in `backend/modal_app.py` as appropriate and redeploy. Do not use broad CORS wildcards with credentialed cookies.
+
+The legacy server-rendered Jinja/static routes are still present temporarily for backward compatibility and regression coverage, but `frontend/` does not depend on them. They can be hard-removed in a later cleanup after the remaining legacy tests are migrated to the JSON API contract.
+
 ## Tests
 
 ```powershell
-pytest --cov=app --cov-report=term-missing
+python -m pytest
+# or with coverage:
+python -m pytest --cov=backend/app --cov-report=term-missing
 ```
 
 Live Mesh comparisons are opt-in so CI cannot spend credits unexpectedly.
@@ -215,6 +283,7 @@ Live Mesh comparisons are opt-in so CI cannot spend credits unexpectedly.
 Run the deterministic offline evaluation without LLM calls:
 
 ```powershell
+cd backend
 python scripts/evaluate_recommendations.py
 python scripts/evaluate_recommendations.py --json
 ```
@@ -222,17 +291,19 @@ python scripts/evaluate_recommendations.py --json
 Rebuild and verify a real Mesh/Qdrant semantic index, then run the explicit live semantic evaluation:
 
 ```powershell
+cd backend
 python -m alembic upgrade head
 python scripts/rebuild_vector_index.py
 python scripts/rebuild_vector_index.py --verify-only
 python scripts/evaluate_recommendations.py --semantic
 ```
 
-The rebuild generates all embeddings before modifying Qdrant, never changes SQL catalog records, removes stale vectors, and refuses to call deterministic fallback “semantic.” Local development may explicitly run `python scripts/rebuild_vector_index.py --allow-degraded`.
+The rebuild generates all embeddings before modifying Qdrant, never changes SQL catalog records, removes stale vectors, and refuses to call deterministic fallback “semantic.” Local development may explicitly run `python scripts/rebuild_vector_index.py --allow-degraded` from `backend/`.
 
 Additional evidence commands:
 
 ```powershell
+cd backend
 python scripts/benchmark_ai_efficiency.py --live-mesh
 python scripts/evaluate_intent_evolution.py
 python scripts/check_submission_hygiene.py

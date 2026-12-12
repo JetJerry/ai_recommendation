@@ -1,4 +1,8 @@
 import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 os.environ["DATABASE_URL"] = "sqlite:///./.behavioural_recommendation/pytest.db"
 os.environ["QDRANT_PATH"] = "./.behavioural_recommendation/pytest-qdrant"

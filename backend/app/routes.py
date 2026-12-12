@@ -3,6 +3,7 @@ import json
 import re
 import secrets
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 from fastapi import APIRouter, BackgroundTasks, Depends, Form, HTTPException, Request, Response
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
@@ -64,7 +65,7 @@ from app.services.vector_store import get_vector_store, sync_pending_catalog
 
 
 router = APIRouter()
-templates = Jinja2Templates(directory="app/templates")
+templates = Jinja2Templates(directory=Path(__file__).resolve().parent / "templates")
 AUTH_CSRF_COOKIE = "behavioural_recommendation_auth_csrf"
 LEGACY_AUTH_CSRF_COOKIE = "smartreco_auth_csrf"
 REPORTING_TIMEZONE = timezone.utc
@@ -82,9 +83,11 @@ def _delete_auth_csrf_cookies(response: Response) -> None:
 
 
 def _set_session_cookies(response: Response, raw_token: str, max_age: int) -> None:
-    secure = get_settings().cookie_secure
-    response.set_cookie(COOKIE_NAME, raw_token, httponly=True, samesite="lax", secure=secure, max_age=max_age)
-    response.set_cookie(LEGACY_COOKIE_NAME, raw_token, httponly=True, samesite="lax", secure=secure, max_age=max_age)
+    settings = get_settings()
+    secure = settings.cookie_secure
+    samesite = settings.cookie_samesite.lower()
+    response.set_cookie(COOKIE_NAME, raw_token, httponly=True, samesite=samesite, secure=secure, max_age=max_age)
+    response.set_cookie(LEGACY_COOKIE_NAME, raw_token, httponly=True, samesite=samesite, secure=secure, max_age=max_age)
 
 
 def _delete_session_cookies(response: Response) -> None:

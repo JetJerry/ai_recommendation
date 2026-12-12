@@ -6,7 +6,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+    model_config = SettingsConfigDict(env_file=(".env", "../.env"), env_file_encoding="utf-8", extra="ignore")
 
     app_name: str = "Behavioural Recommendation"
     app_env: str = "development"
@@ -52,6 +52,7 @@ class Settings(BaseSettings):
     login_window_minutes: int = 15
     registration_email_domain: str = "behavioural_recommendation.ai"
     allowed_hosts: str = "127.0.0.1,localhost,testserver"
+    frontend_origins: str = "http://127.0.0.1:8080,http://localhost:8080,http://127.0.0.1:5500,http://localhost:5500"
     scheduler_enabled: bool = True
 
     demo_admin_email: str = "admin@behavioural_recommendation.local"
@@ -76,6 +77,11 @@ class Settings(BaseSettings):
     mcp_trusted_local_only: bool = True
 
     cookie_secure: bool = Field(default=False)
+    cookie_samesite: str = "lax"
+
+    @property
+    def frontend_origin_list(self) -> list[str]:
+        return [origin.strip().rstrip("/") for origin in self.frontend_origins.split(",") if origin.strip()]
 
     @property
     def effective_llm_api_key(self) -> str | None:
@@ -103,6 +109,8 @@ class Settings(BaseSettings):
             raise ValueError("COOKIE_SECURE must be true in production")
         if not self.mesh_embeddings_enabled or not self.mesh_api_key:
             raise ValueError("Production semantic RAG requires Mesh embeddings through MESH_API_KEY")
+        if self.cookie_samesite.lower() == "none" and not self.cookie_secure:
+            raise ValueError("COOKIE_SECURE must be true when COOKIE_SAMESITE=none")
 
     @property
     def active_chat_model(self) -> str:
